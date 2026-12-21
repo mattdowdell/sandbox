@@ -26,7 +26,7 @@ godog := join(gopath, "bin", "godog-v0.16.0")
 install-godog:
     {{ if path_exists(godog) == "true" { "" } else { "bingo get godog" } }}
 
-golangci-lint := join(gopath, "bin", "golangci-lint-v2.12.2")
+golangci-lint := join(gopath, "bin", "golangci-lint-v2.16.0")
 
 [private]
 install-golangci-lint:
@@ -56,7 +56,7 @@ kustomize := join(gopath, "bin", "kustomize-v5.8.1")
 install-kustomize:
     {{ if path_exists(kustomize) == "true" { "" } else { "bingo get kustomize" } }}
 
-mockery := join(gopath, "bin", "mockery-v3.8.0")
+mockery := join(gopath, "bin", "mockery-v3.9.2")
 
 [private]
 install-mockery:
@@ -74,7 +74,7 @@ protoc-gen-go := join(gopath, "bin", "protoc-gen-go-v1.36.11")
 install-protoc-gen-go:
     {{ if path_exists(protoc-gen-go) == "true" { "" } else { "bingo get protoc-gen-go" } }}
 
-trivy := join(gopath, "bin", "trivy-v0.67.2")
+trivy := join(gopath, "bin", "trivy-v0.77.0")
 
 [private]
 install-trivy:

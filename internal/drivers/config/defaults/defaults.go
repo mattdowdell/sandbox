@@ -114,7 +114,7 @@ func isZero(field reflect.Value) bool {
 }
 
 func defaultByUnmarshal(field reflect.Value, tag string) (bool, error) {
-	unmarshaler, ok := field.Addr().Interface().(encoding.TextUnmarshaler)
+	unmarshaler, ok := reflect.TypeAssert[encoding.TextUnmarshaler](field.Addr())
 	if ok && tag != "" {
 		if err := unmarshaler.UnmarshalText([]byte(tag)); err != nil {
 			return false, err
