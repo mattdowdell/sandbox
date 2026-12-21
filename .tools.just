@@ -74,7 +74,7 @@ protoc-gen-go := join(gopath, "bin", "protoc-gen-go-v1.36.11")
 install-protoc-gen-go:
     {{ if path_exists(protoc-gen-go) == "true" { "" } else { "bingo get protoc-gen-go" } }}
 
-trivy := join(gopath, "bin", "trivy-v0.67.2")
+trivy := join(gopath, "bin", "trivy-v0.77.0")
 
 [private]
 install-trivy:
