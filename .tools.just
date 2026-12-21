@@ -26,7 +26,7 @@ godog := join(gopath, "bin", "godog-v0.16.0")
 install-godog:
     {{ if path_exists(godog) == "true" { "" } else { "bingo get godog" } }}
 
-golangci-lint := join(gopath, "bin", "golangci-lint-v2.12.2")
+golangci-lint := join(gopath, "bin", "golangci-lint-v2.16.0")
 
 [private]
 install-golangci-lint:
