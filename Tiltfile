@@ -123,7 +123,7 @@ helm_resource(
     chart="cnpg/cluster",
     flags=[
         # renovate: datasource=helm depName=cluster packageName=cluster registryUrl=https://cloudnative-pg.github.io/charts
-        "--version=0.8.1",
+        "--version=0.9.0",
         "--values=k8s/helm/postgresql/values.yaml",
     ],
     deps=["k8s/helm/postgresql/values.yaml"],
@@ -154,7 +154,7 @@ helm_resource(
     namespace="cert-manager",
     flags=[
         # renovate: datasource=helm depName=cert-manager packageName=cert-manager registryUrl=https://charts.jetstack.io
-        "--version=v1.21.2",
+        "--version=v1.21.3",
         "--create-namespace",
         "--values=k8s/helm/cert-manager/values.yaml",
     ],
@@ -235,7 +235,7 @@ helm_resource(
     flags=[
         "--create-namespace",
         # renovate: datasource=helm depName=victoria-traces-single packageName=victoria-traces-single registryUrl=https://victoriametrics.github.io/helm-charts
-        "--version=0.1.11",
+        "--version=0.1.13",
     ],
     resource_deps=["vm-repo"],
     labels=["observability"],
@@ -249,7 +249,7 @@ helm_resource(
     flags=[
         "--create-namespace",
         # renovate: datasource=helm depName=victoria-metrics-single packageName=victoria-metrics-single registryUrl=https://victoriametrics.github.io/helm-charts
-        "--version=0.46.0",
+        "--version=0.53.0",
     ],
     resource_deps=["vm-repo"],
     labels=["observability"],
@@ -263,7 +263,7 @@ helm_resource(
     flags=[
         "--create-namespace",
         # renovate: datasource=helm depName=victoria-logs-single packageName=victoria-logs-single registryUrl=https://victoriametrics.github.io/helm-charts
-        "--version=0.13.9",
+        "--version=0.13.15",
     ],
     resource_deps=["vm-repo"],
     labels=["observability"],
