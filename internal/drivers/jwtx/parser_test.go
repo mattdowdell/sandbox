@@ -209,7 +209,9 @@ func Test_Parser_Parse_Error(t *testing.T) {
 			audience: []string{testAudience},
 			issuer:   testIssuer,
 			input:    testTokenExpired,
-			want:     "failed to parse token: token has invalid claims: token is expired",
+			// the expiry time detection appears to be capped at 365 days
+			// so while the token expired much longer ago, the error message should be static (for now)
+			want: "failed to parse token: token has invalid claims: token is expired by 8759h0m0s",
 		},
 		"unexpected signing method": {
 			audience: []string{testAudience},
