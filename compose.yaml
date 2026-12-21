@@ -102,7 +102,7 @@ services:
     restart: always
 
   jaeger:
-    image: "mirror.gcr.io/jaegertracing/jaeger:2.22.0"
+    image: "mirror.gcr.io/jaegertracing/jaeger:2.23.0"
     pull_policy: "always"
     ports:
       - "127.0.0.1:16686:16686"
@@ -113,7 +113,7 @@ services:
     restart: always
 
   victoria-metrics:
-    image: "mirror.gcr.io/victoriametrics/victoria-metrics:v1.154.0"
+    image: "mirror.gcr.io/victoriametrics/victoria-metrics:v1.159.0"
     pull_policy: "always"
     ports:
       - "127.0.0.1:8428:8428"
@@ -135,7 +135,7 @@ services:
     restart: always
 
   grafana:
-    image: "mirror.gcr.io/grafana/grafana:13.2.2"
+    image: "mirror.gcr.io/grafana/grafana:13.4.0"
     pull_policy: "always"
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
