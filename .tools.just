@@ -50,7 +50,7 @@ kubeconform := join(gopath, "bin", "kubeconform-v0.8.0")
 install-kubeconform:
     {{ if path_exists(kubeconform) == "true" { "" } else { "bingo get kubeconform" } }}
 
-kustomize := join(gopath, "bin", "kustomize-v5.8.1")
+kustomize := join(gopath, "bin", "kustomize-v5.8.3")
 
 [private]
 install-kustomize:
