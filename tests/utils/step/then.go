@@ -124,8 +124,7 @@ func checkConnectErr(err error, code, msg string) error {
 
 // ...
 func castConnectError(err error) (*connect.Error, error) {
-	var cast *connect.Error
-	if errors.As(err, &cast) {
+	if cast, ok := errors.AsType[*connect.Error](err); ok {
 		return cast, nil
 	}
 
