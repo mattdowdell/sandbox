@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"go.opentelemetry.io/contrib/processors/baggagecopy"
+	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
-	"go.opentelemetry.io/otel/log/global"
 	sdklog "go.opentelemetry.io/otel/sdk/log"
 
 	"github.com/mattdowdell/sandbox/internal/drivers/otelx"
@@ -71,7 +71,7 @@ func SetupLoggerProvider(
 		sdklog.WithProcessor(sdklog.NewBatchProcessor(exporter)),
 		sdklog.WithResource(res),
 	)
-	global.SetLoggerProvider(provider)
+	otel.SetLoggerProvider(provider)
 
 	return provider.Shutdown, nil
 }
