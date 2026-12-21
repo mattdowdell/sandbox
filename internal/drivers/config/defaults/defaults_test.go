@@ -259,7 +259,7 @@ func Test_Set_Success(t *testing.T) {
 		"nested": {
 			have: &Nested{},
 			want: &Nested{
-				Child: Child{Int: 2},
+				Int:   2,
 				Other: Child{Int: 2},
 			},
 		},
