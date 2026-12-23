@@ -57,12 +57,17 @@ fi
 
 # Prepare a minimal OpenTelemetryCollector CR manifest
 read -r -d '' COLLECTOR_YAML <<'EOF' || true
-apiVersion: opentelemetry.io/v1alpha1
+apiVersion: opentelemetry.io/v1beta1
 kind: OpenTelemetryCollector
 metadata:
   name: operator-check
   namespace: default
-spec: {}
+spec:
+  config:
+    exporters: {}
+    receivers: {}
+    service:
+      pipelines: {}
 EOF
 
 echo "Check if the OpenTelemetry collector CR can be created."

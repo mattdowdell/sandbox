@@ -49,7 +49,7 @@ else
   echo "cloudnative-pg Operator deployment is created. Now checking if it is fully operational."
 fi
 
-# Prepare a minimal OpenTelemetryCollector CR manifest
+# Prepare a minimal Cluster CR manifest
 read -r -d '' COLLECTOR_YAML <<'EOF' || true
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
