@@ -2,13 +2,12 @@
 name: Regenerate
 
 on:
-  issue_comment:
+  pull_request:
     types:
-      - created
-      - edited
+      - labeled
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 permissions: {}
@@ -17,36 +16,14 @@ jobs:
   regenerate:
     name: Regenerate
     permissions:
-      pull-requests: write # for obtaining head ref + reaction acknowledgement
+      pull-requests: write # for failure comment + label removal
     runs-on: ubuntu-latest
-    if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, '/regenerate') }}
+    if: >-
+      ${{ github.event.label.name == 'regenerate' && github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - name: Debug env
         run: |
           env | sort
-
-      - name: Acknowledge
-        run: |
-          gh api \
-            --method POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "/repos/${GITHUB_REPOSITORY}/issues/comments/${COMMENT_ID}/reactions" \
-            -f "content=+1"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          COMMENT_ID: ${{ github.event.comment.id }}
-
-      - name: PR branch
-        id: ref
-        run: |
-          echo "ref=$(gh pr view "${ISSUE_NUMBER}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --template '{{ .headRefName }}' \
-            --json headRefName)" >> "$GITHUB_OUTPUT"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
 
       - name: Generate token
         id: app-token
@@ -67,7 +44,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ steps.ref.outputs.ref }}
+          ref: ${{ github.event.pull_request.head.ref }}
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: true # re-used for commit/push
 
@@ -110,6 +87,15 @@ jobs:
           APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
           USER_ID: ${{ steps.user.outputs.id }}
 
+      - name: Remove label
+        run: |
+          gh pr edit "${PR_NUMBER}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --remove-label regenerate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
       - name: Report failure
         if: failure()
         run: |
@@ -120,5 +106,5 @@ jobs:
             --body "Regenerate failed. See the [logs](${url}) for more info."
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ github.event.pull_request.number }}
 
