@@ -63,11 +63,14 @@ jobs:
         uses: hoverkraft-tech/compose-action@a4b672ca720989a20a43ebbca654fda8a6aed0c7 # v3.2.4
         with:
           compose-file: compose.yaml
-          up-flags: --build --wait
+          up-flags: --wait
           down-flags: --volumes --remove-orphans
           services: |
             postgres
-            migrate
+
+      # migrate is a one-shot job that exits, so it can't be part of `up --wait`
+      - name: Migrate database
+        run: docker compose run --build --rm migrate
 
       - name: Seed
         run: |
