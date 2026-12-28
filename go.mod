@@ -45,8 +45,8 @@ require (
 	go.opentelemetry.io/otel/sdk/log v1.48.0
 	go.opentelemetry.io/otel/sdk/metric v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
-	golang.org/x/mod v0.43.0
-	golang.org/x/tools v0.53.0
+	golang.org/x/mod v0.44.0
+	golang.org/x/tools v0.54.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 )
